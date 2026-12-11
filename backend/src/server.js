@@ -17,7 +17,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use("/api", paymentsRouter);
-app.use("/api", onlinePaymentsRouter);``
+app.use("/api", onlinePaymentsRouter);
 app.use("/api", shipmentsRouter);
 app.use("/api", codSettlementsRouter);
 app.use("/api", refundsRouter);
