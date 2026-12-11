@@ -1,0 +1,154 @@
+﻿TAP version 13
+# Subtest: IT01 - Backend hoat dong
+ok 1 - IT01 - Backend hoat dong
+  ---
+  duration_ms: 291.6343
+  type: 'test'
+  ...
+# Subtest: IT02 - Ket noi PostgreSQL
+ok 2 - IT02 - Ket noi PostgreSQL
+  ---
+  duration_ms: 178.2373
+  type: 'test'
+  ...
+# Subtest: IT03 - Lay danh sach don hang
+ok 3 - IT03 - Lay danh sach don hang
+  ---
+  duration_ms: 34.0666
+  type: 'test'
+  ...
+# Subtest: IT04 - Tu choi ONLINE thieu requestCode
+ok 4 - IT04 - Tu choi ONLINE thieu requestCode
+  ---
+  duration_ms: 13.843
+  type: 'test'
+  ...
+# Subtest: IT05 - Tu choi tao van don thieu du lieu
+ok 5 - IT05 - Tu choi tao van don thieu du lieu
+  ---
+  duration_ms: 7.3894
+  type: 'test'
+  ...
+# Subtest: IT06 - Tu choi hoan tien thieu ly do
+ok 6 - IT06 - Tu choi hoan tien thieu ly do
+  ---
+  duration_ms: 6.7059
+  type: 'test'
+  ...
+# Subtest: IT07 - Tu choi ket qua ONLINE khong hop le
+ok 7 - IT07 - Tu choi ket qua ONLINE khong hop le
+  ---
+  duration_ms: 6.7897
+  type: 'test'
+  ...
+# Subtest: IT08 - Tu choi doi soat thieu ma tham chieu
+ok 8 - IT08 - Tu choi doi soat thieu ma tham chieu
+  ---
+  duration_ms: 9.1157
+  type: 'test'
+  ...
+# Subtest: IT09 - Tu choi ma van don khong hop le
+ok 9 - IT09 - Tu choi ma van don khong hop le
+  ---
+  duration_ms: 7.2709
+  type: 'test'
+  ...
+# Subtest: IT10 - Tu choi huy don da CONFIRMED
+ok 10 - IT10 - Tu choi huy don da CONFIRMED
+  ---
+  duration_ms: 12.9642
+  type: 'test'
+  ...
+# Subtest: IT11 - Tu choi huy don co ID khong hop le
+ok 11 - IT11 - Tu choi huy don co ID khong hop le
+  ---
+  duration_ms: 3.5292
+  type: 'test'
+  ...
+# Subtest: IT12 - Chong huy trung don da CANCELLED
+ok 12 - IT12 - Chong huy trung don da CANCELLED
+  ---
+  duration_ms: 6.0698
+  type: 'test'
+  ...
+# Subtest: IT13 - Tu choi thanh toan COD cho don da huy
+ok 13 - IT13 - Tu choi thanh toan COD cho don da huy
+  ---
+  duration_ms: 27.0774
+  type: 'test'
+  ...
+# Subtest: IT14 - Tu choi thanh toan ONLINE cho don da huy
+ok 14 - IT14 - Tu choi thanh toan ONLINE cho don da huy
+  ---
+  duration_ms: 12.3807
+  type: 'test'
+  ...
+# Subtest: TC06 - Khong tao thanh toan khi don khong hop le
+ok 15 - TC06 - Khong tao thanh toan khi don khong hop le
+  ---
+  duration_ms: 5.3814
+  type: 'test'
+  ...
+# Subtest: TC07 - Khong xu ly lai ONLINE da thanh cong
+ok 16 - TC07 - Khong xu ly lai ONLINE da thanh cong
+  ---
+  duration_ms: 1.5368
+  type: 'test'
+  ...
+# Subtest: TC08 - Khong thu COD khi chua ban giao
+ok 17 - TC08 - Khong thu COD khi chua ban giao
+  ---
+  duration_ms: 1.318
+  type: 'test'
+  ...
+# Subtest: TC09 - Khong doi soat khi so tien khong khop
+ok 18 - TC09 - Khong doi soat khi so tien khong khop
+  ---
+  duration_ms: 1.5999
+  type: 'test'
+  ...
+# Subtest: TC10 - Khong hoan tien giao dich khong du dieu kien
+ok 19 - TC10 - Khong hoan tien giao dich khong du dieu kien
+  ---
+  duration_ms: 4.6109
+  type: 'test'
+  ...
+# Subtest: Chi tao thanh toan khi don NEW
+ok 20 - Chi tao thanh toan khi don NEW
+  ---
+  duration_ms: 1.6909
+  type: 'test'
+  ...
+# Subtest: Chi xu ly ONLINE khi PENDING
+ok 21 - Chi xu ly ONLINE khi PENDING
+  ---
+  duration_ms: 0.3145
+  type: 'test'
+  ...
+# Subtest: Chi thu COD khi da ban giao
+ok 22 - Chi thu COD khi da ban giao
+  ---
+  duration_ms: 0.2782
+  type: 'test'
+  ...
+# Subtest: Doi soat COD phai du so tien
+ok 23 - Doi soat COD phai du so tien
+  ---
+  duration_ms: 0.4442
+  type: 'test'
+  ...
+# Subtest: Chi hoan tien ONLINE thanh cong
+ok 24 - Chi hoan tien ONLINE thanh cong
+  ---
+  duration_ms: 0.3954
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 888.904
