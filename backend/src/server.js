@@ -9,6 +9,8 @@ import shipmentsRouter from "./routes/shipments.js";
 import codSettlementsRouter from "./routes/codSettlements.js";
 import refundsRouter from "./routes/refunds.js";
 import cancelOrdersRouter from "./routes/cancelOrders.js";
+import workspaceRouter from "./routes/workspace.js";
+import demoOrdersRouter from "./routes/demoOrders.js";
 const app = express();
 
 app.use(cors({
@@ -22,6 +24,8 @@ app.use("/api", shipmentsRouter);
 app.use("/api", codSettlementsRouter);
 app.use("/api", refundsRouter);
 app.use("/api", cancelOrdersRouter);
+app.use("/api", workspaceRouter);
+app.use("/api", demoOrdersRouter);
 // Kiem tra Backend
 app.get("/api/health", (req, res) => {
   res.json({
