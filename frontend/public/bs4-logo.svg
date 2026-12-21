@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="BS4">
+  <defs><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#227F77"/><stop offset="1" stop-color="#125B56"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#teal)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="#ffffff" stroke-opacity=".13"/>
+  <text x="32" y="40" font-family="Arial,Segoe UI,sans-serif" font-size="25" font-weight="800" letter-spacing="-1.9" fill="#ffffff" text-anchor="middle">BS4</text>
+  <path d="M19 47h26" stroke="#B5EEE5" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>
