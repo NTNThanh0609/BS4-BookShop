@@ -3,16 +3,16 @@
 
 **GroupID:** 14  
 **Project Code:** BS4  
-**Product Name:** Module Thanh toán  
-**Phiên bản:** 1.0.0 – Demo  
-**Ngày phát hành tài liệu:** 11/12/2026  
+**Product Name:** Module Thanh toán
+**Phiên bản:** 1.2.0 – Local Demo
+**Ngày phát hành tài liệu:** 21/12/2026
 **Trạng thái:** Bản trình diễn phục vụ đồ án Công nghệ phần mềm
 
 ---
 
 ## 1. Tổng quan phiên bản
 
-Phiên bản 1.0.0 của BS4 Book Shop tập trung xây dựng mô-đun quản lý thanh toán đơn hàng cho hệ thống bán sách.
+Phiên bản 1.2.0 của BS4 Book Shop tập trung xây dựng mô-đun quản lý thanh toán đơn hàng cho hệ thống bán sách.
 
 Mô-đun hỗ trợ hai luồng nghiệp vụ trọng tâm: khách hàng thanh toán COD hoặc ONLINE và phối hợp với đơn vị vận chuyển để bàn giao, thu hộ và đối soát COD.
 
@@ -32,6 +32,12 @@ Sản phẩm bao gồm Backend Node.js/Express, Frontend React/Vite, cơ sở d�
 | F08 | Hoàn tiền ONLINE mô phỏng | Đã kiểm thử |
 | F09 | Hủy đơn chưa phát sinh thanh toán | Đã kiểm thử |
 | F10 | Từ chối thanh toán đơn đã hủy | Đã kiểm thử |
+| F11 | Dashboard tổng quan và thống kê tài chính demo | Đã triển khai; cần chạy lại kiểm thử v1.2 |
+| F12 | Giao diện tạo đơn demo `NEW` | Đã demo thủ công với đơn #9; thêm 5 Unit Test |
+| F13 | Giao diện giao vận/thu COD/đối soát | Đã demo thủ công với vận đơn #3 |
+| F14 | Lịch sử giao dịch, lọc và xuất CSV | Đã triển khai giao diện; cần đối chiếu CSV |
+| F15 | Hoàn tiền và báo cáo trên giao diện | Đã triển khai; cần kiểm thử tích hợp bổ sung |
+| F16 | Logo BS4 và favicon | Đã kiểm tra hiển thị trên trình duyệt |
 
 ## 3. Công nghệ sử dụng
 
@@ -107,7 +113,7 @@ Các bài Integration Test hiện sử dụng dữ liệu mẫu có mã đơn x�
 
 ## 5. Kết quả kiểm thử
 
-Kết quả kiểm thử đã ghi nhận:
+Kết quả kiểm thử **đã ghi nhận ngày 18/12/2026 cho phiên bản trước**:
 
 | Loại kiểm thử | Tổng số | PASS | FAIL |
 |---|---:|---:|---:|
@@ -158,6 +164,47 @@ https://github.com/NTNThanh0609/BS4-BookShop
 
 ## 10. Kết luận phiên bản
 
-Phiên bản 1.0.0 đã triển khai các chức năng nghiệp vụ cơ bản của mô-đun Thanh toán Book Shop, bao gồm COD, ONLINE mô phỏng, giao hàng, đối soát, hoàn tiền và hủy đơn.
+Phiên bản 1.2.0 tiếp tục triển khai các chức năng nghiệp vụ cơ bản của mô-đun Thanh toán Book Shop, bao gồm COD, ONLINE mô phỏng, giao hàng, đối soát, hoàn tiền và hủy đơn.
 
 Bộ mã nguồn, dữ liệu mẫu và tài liệu được chuẩn bị nhằm phục vụ kiểm thử, trình diễn và đánh giá đồ án cuối kỳ. Việc triển khai thành hệ thống thanh toán thực tế đòi hỏi bổ sung những thành phần bảo mật và kết nối dịch vụ bên ngoài.
+## 11. Ghi chú phiên bản v1.2
+
+**Giao diện:** Sáu module Tổng quan, Đơn hàng & thanh toán, Giao vận & COD, Lịch sử giao dịch, Hoàn tiền, Báo cáo. Logo `frontend/public/bs4-logo.svg` và favicon `frontend/public/favicon.svg`; tiêu đề tab trình duyệt được đổi thành BS4 BookShop.
+
+**Endpoint mới:** `GET /api/workspace` trả về các giao dịch, vận đơn, hoàn tiền, đối tác và lịch sử để phục vụ Dashboard/báo cáo; `GET /api/demo/customers` và `POST /api/demo/orders` hỗ trợ tạo đơn `NEW` trên localhost. Các API demo chỉ cho phép localhost và không hoạt động khi `NODE_ENV=production`; đây không phải cơ chế xác thực/phân quyền cho triển khai thật.
+
+**Kịch bản COD đã quan sát trên giao diện:** Tạo đơn #9 (150.000 VND tiền hàng + 20.000 VND phí giao = 170.000 VND), xác nhận COD `PENDING`, tạo vận đơn #3 mã `BS4-ORDER9-001`, bàn giao, giao/thu COD 170.000 VND và đối soát đủ 170.000 VND. Đây là giao dịch mô phỏng, không phát sinh chuyển tiền thật. ONLINE và hoàn tiền tiếp tục được mô phỏng.
+
+**Kiểm thử:** Kết quả 24/24 PASS (10 Unit + 14 Integration) là mốc đã ghi nhận trước v1.2. Phiên bản mới bổ sung 5 Unit Test `DEMO01`–`DEMO05` tại `backend/tests/unit/demoOrderRules.test.js`. Cần chạy lại `npm.cmd test` và `npm.cmd run build`, lưu đầu ra thực tế vào `documents/test-results/` trước khi công bố số liệu kiểm thử mới. Integration Test cần Backend, PostgreSQL và dữ liệu mẫu phù hợp.
+
+**Lệnh nhanh trên Windows PowerShell** (thư mục gốc dự án trên máy nhóm: `D:\CNPM\BS4-BookShop`):
+
+```powershell
+# Terminal 1 - Backend (chi khoi dong neu chua co server chay o cong 5000)
+cd 'D:\CNPM\BS4-BookShop\backend'
+npm.cmd ci
+npm.cmd start
+
+# Terminal 2 - Frontend
+cd 'D:\CNPM\BS4-BookShop\frontend'
+npm.cmd ci
+npm.cmd run dev
+
+# Terminal 3 - Kiem tra API
+Invoke-RestMethod http://127.0.0.1:5000/api/health
+Invoke-RestMethod http://127.0.0.1:5000/api/db-check
+Invoke-RestMethod http://127.0.0.1:5000/api/orders
+Invoke-RestMethod http://127.0.0.1:5000/api/workspace
+
+# Chay test (Backend & PostgreSQL phai dang hoat dong)
+cd 'D:\CNPM\BS4-BookShop\backend'
+npm.cmd test
+
+# Build Frontend
+cd 'D:\CNPM\BS4-BookShop\frontend'
+npm.cmd run build
+```
+
+Nếu chuyển sang máy mới, đọc mục 4 và `README.md`, tạo database mới rồi chạy `database/schema.sql`, `database/seed.sql` và cấu hình `backend/.env`. **Không chạy lại hai file SQL trên database demo đã có dữ liệu; không commit `.env`.**
+
+**Tài liệu bàn giao:** Báo cáo Word `documents/report/Bao_cao_BS4_BookShop_HoanChinh_2026.docx` và bốn nhóm sản phẩm: Requirement & Design, Source Code, Unit/Integration Test, Release Notes. Phân công và tỷ lệ đóng góp 60%/40% giữ nguyên tại mục 7.
