@@ -208,3 +208,21 @@ npm.cmd run build
 Nếu chuyển sang máy mới, đọc mục 4 và `README.md`, tạo database mới rồi chạy `database/schema.sql`, `database/seed.sql` và cấu hình `backend/.env`. **Không chạy lại hai file SQL trên database demo đã có dữ liệu; không commit `.env`.**
 
 **Tài liệu bàn giao:** Báo cáo Word `documents/report/Bao_cao_BS4_BookShop_HoanChinh_2026.docx` và bốn nhóm sản phẩm: Requirement & Design, Source Code, Unit/Integration Test, Release Notes. Phân công và tỷ lệ đóng góp 60%/40% giữ nguyên tại mục 7.
+## 11. Kết quả kiểm thử xác nhận phiên bản 1.2.0
+
+Ngày kiểm thử: 21/12/2026.
+
+| Loại kiểm thử | Tổng số | PASS | FAIL |
+|---|---:|---:|---:|
+| Unit Test nghiệp vụ | 10 | 10 | 0 |
+| Unit Test tạo đơn demo | 5 | 5 | 0 |
+| Integration Test | 14 | 14 | 0 |
+| **Tổng cộng** | **29** | **29** | **0** |
+
+Thời gian thực thi: 406.6985 ms.
+
+Môi trường kiểm thử: Backend Node.js/Express, PostgreSQL và Node.js Test Runner.
+
+Minh chứng: documents/test-results/unit-integration-test.txt.
+
+Kết quả 29/29 PASS xác nhận toàn bộ các trường hợp hiện có đạt kỳ vọng. Điều này không đồng nghĩa độ bao phủ mã nguồn đạt 100%.
