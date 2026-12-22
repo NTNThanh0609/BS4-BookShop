@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { pool } from "./db.js";
+
 import paymentsRouter from "./routes/payments.js";
 import onlinePaymentsRouter from "./routes/onlinePayments.js";
 import shipmentsRouter from "./routes/shipments.js";
@@ -11,13 +12,40 @@ import refundsRouter from "./routes/refunds.js";
 import cancelOrdersRouter from "./routes/cancelOrders.js";
 import workspaceRouter from "./routes/workspace.js";
 import demoOrdersRouter from "./routes/demoOrders.js";
+
+// Admin Authentication
+import authRouter from "./routes/auth.js";
+import { requireAdmin } from "./middleware/authMiddleware.js";
+
 const app = express();
+
+if (!process.env.JWT_SECRET ||
+    process.env.JWT_SECRET.length < 32) {
+  throw new Error("JWT_SECRET is missing or too short.");
+}
 
 app.use(cors({
   origin: "http://localhost:5173"
 }));
 
 app.use(express.json());
+
+// API dang nhap Admin
+app.use("/api/auth", authRouter);
+
+// Bao ve cac API nghiep vu
+app.use("/api", (req, res, next) => {
+  if (
+    req.method === "GET" &&
+    ["/health", "/db-check"].includes(req.path)
+  ) {
+    return next();
+  }
+
+  return requireAdmin(req, res, next);
+});
+
+// Cac module nghiep vu hien tai
 app.use("/api", paymentsRouter);
 app.use("/api", onlinePaymentsRouter);
 app.use("/api", shipmentsRouter);
@@ -26,6 +54,7 @@ app.use("/api", refundsRouter);
 app.use("/api", cancelOrdersRouter);
 app.use("/api", workspaceRouter);
 app.use("/api", demoOrdersRouter);
+
 // Kiem tra Backend
 app.get("/api/health", (req, res) => {
   res.json({
@@ -57,7 +86,7 @@ app.get("/api/db-check", async (req, res) => {
   }
 });
 
-// Lay danh sach don hang mau
+// Lay danh sach don hang
 app.get("/api/orders", async (req, res) => {
   try {
     const result = await pool.query(`
@@ -89,14 +118,14 @@ app.get("/api/orders", async (req, res) => {
   }
 });
 
-
 const PORT = Number(process.env.PORT || 5000);
 
 const server = app.listen(PORT, () => {
   console.log("================================");
-  console.log("BS4 BOOK SHOP - BACKEND");
+  console.log("BS4 BOOK SHOP - BACKEND V1.3");
   console.log(`Server: http://localhost:${PORT}`);
   console.log(`Process ID: ${process.pid}`);
+  console.log("Admin Authentication: ENABLED");
   console.log("================================");
 });
 

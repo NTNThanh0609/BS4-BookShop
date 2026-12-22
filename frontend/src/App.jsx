@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-
+import AdminMenu from "./AdminMenu.jsx";
 // Local demo only: banking and refund results are simulated, not real money.
 const API = "http://127.0.0.1:5000/api";
 const VND = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 });
@@ -49,18 +49,61 @@ const nav = [
   { id: "reports", label: "Báo cáo", icon: "report" },
 ];
 
+
 async function api(path, method = "GET", body) {
+  const token = sessionStorage.getItem("bs4_token");
+
+  const headers = {};
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+
   const res = await fetch(`${API}${path}`, {
     method,
     cache: "no-store",
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers,
+    body: body === undefined
+      ? undefined
+      : JSON.stringify(body),
   });
+
+  if (res.status === 401 || res.status === 403) {
+    sessionStorage.removeItem("bs4_token");
+
+    window.dispatchEvent(
+      new Event("bs4-session-expired")
+    );
+
+    throw new Error(
+      "Phiên đăng nhập không hợp lệ."
+    );
+  }
+
   let data;
-  try { data = await res.json(); } catch { throw new Error("Máy chủ không trả về dữ liệu JSON hợp lệ."); }
-  if (!res.ok || !data.success) throw new Error(data.message || `Không thể xử lý yêu cầu (HTTP ${res.status}).`);
+
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error(
+      "Máy chủ không trả về dữ liệu JSON hợp lệ."
+    );
+  }
+
+  if (!res.ok || !data.success) {
+    throw new Error(
+      data.message ||
+      `Không thể xử lý yêu cầu (HTTP ${res.status}).`
+    );
+  }
+
   return data;
 }
+
 
 function exportCsv(rows, filename) {
   const safeCell = (value) => {
@@ -75,7 +118,7 @@ function exportCsv(rows, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function App() {
+export default function App({ user, onLogout }) {
   const [tab, setTab] = useState("overview");
   const [orders, setOrders] = useState([]);
   const [space, setSpace] = useState({ payments: [], shipments: [], refunds: [], partners: [], history: [] });
@@ -267,10 +310,38 @@ export default function App() {
         <nav className="nav-list" aria-label="Điều hướng chức năng">
           {nav.map((item) => <button key={item.id} className={`nav-item ${tab === item.id ? "active" : ""}`} onClick={() => changeTab(item.id)} type="button"><Icon name={item.icon} /><span>{item.label}</span></button>)}
         </nav>
-        <div className="sidebar-foot"><Icon name="shield" size={17}/><span>BS4 v1.2 · Local demo<br/><small>Không xử lý tiền thật</small></span></div>
+        <div className="sidebar-foot"><Icon name="shield" size={17}/><span>BS4 v1.3 · Local demo<br/><small>Không xử lý tiền thật</small></span></div>
       </aside>
       <div className="main-shell">
-        <header className="topbar"><div className="breadcrumb">BS4 <span>/</span> {sectionName}</div><div className="top-actions"><span className="environment"><span className="online-dot" /> LOCAL DEMO</span><button className="button-quiet" type="button" onClick={refresh} disabled={loading || !!working}><Icon name="refresh" size={17}/> Làm mới</button></div></header>
+        
+<header className="topbar">
+  <div className="breadcrumb">
+    BS4 <span>/</span> {sectionName}
+  </div>
+
+  <div className="top-actions">
+    <span className="environment">
+      <span className="online-dot" />
+      {" LOCAL DEMO"}
+    </span>
+
+    <button
+      className="button-quiet"
+      type="button"
+      onClick={refresh}
+      disabled={loading || !!working}
+    >
+      <Icon name="refresh" size={17} />
+      Làm mới
+    </button>
+
+    <AdminMenu
+      user={user}
+      onLogout={onLogout}
+    />
+  </div>
+</header>
+
         <main className="container">
           <div className="page-heading"><div><span className="eyebrow">MODULE THANH TOÁN · NHÓM 14</span><h1>{sectionName}</h1><p>Quản lý thanh toán, vận chuyển và đối soát trong một không gian đơn giản.</p></div></div>
           {error && <div className="alert error" role="alert">{error}<button type="button" onClick={() => setError("")}>Đóng</button></div>}
