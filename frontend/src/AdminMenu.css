@@ -1,0 +1,134 @@
+
+.bs4-account {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bs4-account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid #dce7e3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172b2a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bs4-account-trigger:hover {
+  background: #f0f8f5;
+  border-color: #176b63;
+}
+
+.bs4-account-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e4f1ed;
+  color: #176b63;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bs4-account-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bs4-account-name strong {
+  font-size: 13px;
+}
+
+.bs4-account-name small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.bs4-account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  padding: 10px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #dce7e3;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+  z-index: 1000;
+}
+
+.bs4-account-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.bs4-account-heading strong {
+  color: #176b63;
+  font-size: 15px;
+}
+
+.bs4-account-heading small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.bs4-account-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.bs4-account-info span {
+  color: #64748b;
+}
+
+.bs4-account-active {
+  color: #168575;
+}
+
+.bs4-account-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 8px 0;
+}
+
+.bs4-account-logout {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #fff;
+  color: #dc2626;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bs4-account-logout:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 768px) {
+  .bs4-account-name {
+    display: none;
+  }
+
+  .bs4-account-trigger {
+    padding: 5px 8px;
+  }
+}

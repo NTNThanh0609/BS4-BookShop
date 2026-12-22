@@ -1,0 +1,3 @@
+﻿ALTER TABLE bs4.admin_users
+ADD COLUMN IF NOT EXISTS token_version
+INTEGER NOT NULL DEFAULT 0;

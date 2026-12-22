@@ -33,6 +33,9 @@ Phạm vi không bao gồm quản lý kho sách, giỏ hàng hoàn chỉnh, khuy
 | US05 | Bộ phận đối soát | Tôi muốn ghi nhận số tiền COD đã thu và tiền được chuyển lại. | Số tiền đối soát phải khớp với giao dịch COD. |
 | US06 | Khách hàng | Tôi muốn được xử lý yêu cầu hoàn tiền khi giao dịch ONLINE đủ điều kiện. | Tạo yêu cầu hoàn tiền và ghi nhận trạng thái mô phỏng. |
 | US07 | Khách hàng | Tôi muốn hủy đơn trước khi thanh toán. | Chỉ hủy đơn `NEW`, chưa có thanh toán hoặc vận đơn. |
+| US08 | Người dùng demo | Tôi muốn tạo đơn mới mà không chạy lại dữ liệu mẫu. | Chọn khách đã có, nhập giá hàng/phí vận chuyển hợp lệ, tạo được đơn `NEW` trong PostgreSQL. |
+| US09 | Người vận hành demo | Tôi muốn xử lý giao vận và đối soát trực tiếp trong trình duyệt. | Thao tác lần lượt qua `READY`, `HANDED_OVER`, `DELIVERED` và đối soát `SETTLED`. |
+| US10 | Người kiểm thử/báo cáo | Tôi muốn xem lịch sử và báo cáo ở một nơi. | Xem danh sách, lọc, timeline trạng thái, tổng tiền thanh toán/hoàn tiền và xuất CSV. |
 
 Các đối tượng trên mô tả vai trò nghiệp vụ. Phiên bản demo hiện chưa có hệ thống xác thực và phân quyền đầy đủ cho từng vai trò.
 
@@ -49,6 +52,12 @@ Các đối tượng trên mô tả vai trò nghiệp vụ. Phiên bản demo hi
 | FR07 | Đối soát COD | Xác nhận tiền thu hộ đã được đối soát đầy đủ. |
 | FR08 | Hoàn tiền | Quản lý yêu cầu hoàn tiền ONLINE mô phỏng. |
 | FR09 | Hủy đơn | Chuyển đơn đủ điều kiện từ `NEW` sang `CANCELLED`. |
+| FR10 | Tạo đơn demo | Tạo đơn `NEW` với khách hàng hiện có, số tiền hàng và phí vận chuyển hợp lệ; chỉ cho phép trên localhost, không dùng production. |
+| FR11 | Tổng quan điều hành | Hiển thị các chỉ số đơn hàng, thanh toán hoàn tất, thu hộ COD chưa đối soát và hoàn tiền từ dữ liệu demo. |
+| FR12 | Giao diện giao vận và đối soát | Cho phép tạo vận đơn, bàn giao, giao hàng/thu COD, đối soát trên trang web bằng các API nghiệp vụ đã có. |
+| FR13 | Lịch sử giao dịch và báo cáo | Tìm kiếm, lọc giao dịch, xem timeline và xuất CSV từ dữ liệu đang hiển thị. |
+| FR14 | Quản lý hoàn tiền qua giao diện | Tạo/giải quyết yêu cầu hoàn tiền ONLINE mô phỏng; xác nhận trước khi gửi yêu cầu. |
+| FR15 | Bộ nhận diện giao diện | Sử dụng logo BS4 và favicon đồng bộ trong giao diện quản lý. |
 
 ## 5. Thiết kế luồng nghiệp vụ
 
@@ -100,6 +109,9 @@ Nếu đơn đã hủy, API trả về thông tin đã xử lý trước đó. C
 | POST | `/api/payments/:paymentId/refunds` | Tạo yêu cầu hoàn tiền |
 | POST | `/api/demo/refunds/:refundId/result` | Mô phỏng kết quả hoàn tiền |
 | PATCH | `/api/orders/:orderId/cancel` | Hủy đơn hàng |
+| GET | `/api/workspace` | Tải dữ liệu dashboard, giao dịch, vận đơn, đối soát, hoàn tiền, lịch sử và đối tác; giới hạn localhost/demo; tối đa 500 bản ghi mỗi nhóm dữ liệu. |
+| GET | `/api/demo/customers` | Liệt kê khách hàng để chọn khi tạo đơn demo (localhost). |
+| POST | `/api/demo/orders` | Tạo đơn `NEW` với `customerId`, `subtotal`, `shippingFee` (localhost). |
 
 Backend còn cung cấp API kiểm tra trạng thái hoạt động, kết nối PostgreSQL và danh sách đơn hàng phục vụ trình diễn.
 
@@ -140,7 +152,7 @@ Phiên bản hiện tại phù hợp với môi trường học tập và trình
 
 Bộ kiểm thử sử dụng Node.js Test Runner (`node:test`).
 
-Kết quả đã ghi nhận:
+Kết quả đã ghi nhận ngày 18/12/2026 (trước khi bổ sung 5 Unit Test tạo đơn demo):
 
 | Nhóm kiểm thử | Số lượng | Kết quả |
 |---|---:|---|
@@ -161,3 +173,16 @@ Mô-đun Thanh toán Book Shop đã hình thành được cấu trúc chức nă
 Thiết kế tách riêng đơn hàng, giao dịch thanh toán, lịch sử trạng thái và nghiệp vụ vận chuyển nhằm tăng khả năng theo dõi và mở rộng trong tương lai.
 
 Đây là nền tảng phục vụ báo cáo và trình diễn đồ án Công nghệ phần mềm BS4, chưa phải hệ thống thanh toán thương mại điện tử triển khai thực tế.
+## 11. Giao diện và các module hiện hành (v1.2)
+
+Frontend React/Vite có sáu khu vực: **Tổng quan**, **Đơn hàng & thanh toán**, **Giao vận & COD**, **Lịch sử giao dịch**, **Hoàn tiền** và **Báo cáo**. Giao diện dùng logo BS4 và favicon đồng bộ. Người dùng có thể tìm/lọc đơn, xem dữ liệu chi tiết, tạo đơn demo `NEW`, thanh toán COD/ONLINE mô phỏng, quản lý vận đơn/đối soát, xử lý hoàn tiền và xuất CSV. Các thao tác giao vận được gửi đến Backend, không tự ý cập nhật trạng thái tại Frontend.
+
+**Kiểm chứng thủ công đã quan sát:** đơn hàng #9 của Trần Thị Bình có tiền hàng 150.000 VND, phí giao 20.000 VND, tổng 170.000 VND; được tạo ở trạng thái `NEW`, xác nhận COD `PENDING`/đơn `CONFIRMED`, tạo vận đơn `BS4-ORDER9-001` ở trạng thái `READY`, bàn giao, giao và thu hộ 170.000 VND, sau đó đối soát đủ 170.000 VND. Đây là dữ liệu demo, không phải chuyển tiền ngân hàng thật. Ảnh minh chứng nằm trong báo cáo Word ở `documents/report/`.
+
+**API và giới hạn:** `GET /api/workspace`, `GET /api/demo/customers`, `POST /api/demo/orders` chỉ phục vụ demo localhost và bị chặn khi `NODE_ENV=production`; chưa có xác thực/phân quyền. Dữ liệu workspace giới hạn tối đa 500 bản ghi mỗi nhóm. Không được công khai môi trường demo như một hệ thống thanh toán thật.
+
+**Tính toán thống kê:** tổng thanh toán hoàn tất = tổng `ONLINE/SUCCESS` + `COD/SETTLED`; tiền hoàn = tổng `refund/SUCCESS`; giá trị ròng sau hoàn = tổng thanh toán hoàn tất trừ tiền hoàn thành công. Số liệu là dữ liệu demo, không đại diện cho kế toán hoặc đối soát ngân hàng thật.
+
+## 12. Kế hoạch và minh chứng kiểm thử v1.2
+
+Kết quả **24 PASS/0 FAIL** trong mục 9 được ghi nhận ngày **18/12/2026** với bộ kiểm thử cũ (10 Unit Test + 14 Integration Test), chưa phải bằng chứng kiểm thử tự động cho toàn bộ v1.2. Mã nguồn mới bổ sung **5 Unit Test** trong `backend/tests/unit/demoOrderRules.test.js` (DEMO01–DEMO05), kiểm tra dữ liệu tạo đơn demo. Cần chạy lại `npm.cmd test` với Backend và PostgreSQL phù hợp, lưu kết quả thực tế tại `documents/test-results/` và chỉ công bố số PASS mới khi đã có đầu ra kiểm thử. Đồng thời cần kiểm thử thủ công API tạo đơn, workspace, chức năng xuất CSV và hai luồng COD/ONLINE.

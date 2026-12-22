@@ -2,7 +2,7 @@
 
 **Đồ án Công nghệ phần mềm – GroupID 14 – Project BS4**
 
-**Phiên bản:** 1.0.0 Demo
+**Phiên bản:** 1.2.0 Local Demo
 
 ## 1. Giới thiệu
 
@@ -207,3 +207,14 @@ Phiên bản hiện tại chưa có xác thực, phân quyền đầy đủ và 
 ## 10. Repository
 
 https://github.com/NTNThanh0609/BS4-BookShop
+## 11. Chức năng hiện tại và tài liệu phiên bản 1.2
+
+Giao diện hiện tại có sáu module: Tổng quan; Đơn hàng & thanh toán; Giao vận & COD; Lịch sử giao dịch; Hoàn tiền; Báo cáo. Logo BS4 và favicon đồng bộ. Chức năng tạo đơn demo `NEW` hỗ trợ thử COD/ONLINE trực tiếp trên localhost; giao vận và đối soát được thao tác qua các API nghiệp vụ cũ. Không dùng voucher/tích điểm và không thực hiện thanh toán tiền thật.
+
+Các API mới chỉ phục vụ localhost/demo: `GET /api/workspace`, `GET /api/demo/customers`, `POST /api/demo/orders`. Mục báo cáo hiển thị tổng giao dịch hoàn tất, khoản hoàn tiền thành công và giá trị ròng từ dữ liệu demo; hỗ trợ xuất CSV.
+
+**Lưu ý:** Bảng kiểm thử 24/24 PASS ở mục 6 là kết quả lịch sử ngày 18/12/2026; v1.2 thêm 5 Unit Test DEMO01–DEMO05. Cần chạy lại bộ test và đối chiếu đầu ra thực tế trước khi công bố tổng PASS mới.
+
+**Báo cáo Word:** `documents/report/Bao_cao_BS4_BookShop_HoanChinh_2026.docx`.
+
+**Release Notes mới nhất:** `documents/release/RELEASE_NOTES.md`.
